@@ -1,0 +1,11 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env
+artifacts/adaptlearn.db
+uploads/*
+!uploads/.gitkeep
+.vscode/
+.DS_Store
+*.zip

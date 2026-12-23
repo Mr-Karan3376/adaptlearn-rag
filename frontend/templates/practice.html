@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Practice Arena — AdaptLearn RAG</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body id="practice-page">
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="/" class="brand">
+        <div class="brand-icon">🎓</div>
+        <div class="brand-text">
+          <h1>AdaptLearn RAG</h1>
+          <p>Topic-Wise MCQ Quizzer & Interactive Flip Flashcards</p>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="/" class="nav-link">Library & AI Tutor</a>
+        <a href="/practice" class="nav-link active">Quiz & Flashcards</a>
+        <a href="/dashboard" class="nav-link">Progress Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Scope Selector -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">Select Curriculum Scope for Practice</h2>
+      </div>
+      <div class="filter-bar">
+        <div>
+          <label style="font-size:0.78rem; color:#475569; font-weight:600;">Subject</label>
+          <select id="prac-subject"><option value="">All Subjects</option></select>
+        </div>
+        <div>
+          <label style="font-size:0.78rem; color:#475569; font-weight:600;">Unit</label>
+          <select id="prac-unit"><option value="">All Units</option></select>
+        </div>
+        <div>
+          <label style="font-size:0.78rem; color:#475569; font-weight:600;">Topic</label>
+          <select id="prac-topic"><option value="">All Topics</option></select>
+        </div>
+        <div>
+          <label style="font-size:0.78rem; color:#475569; font-weight:600;">Questions / Cards</label>
+          <input type="number" id="prac-count" value="5" min="1" max="15" />
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="gen-quiz-btn">🎯 Generate Topic Quiz</button>
+        <button class="btn btn-accent" id="gen-cards-btn">🃏 Generate Flip Flashcards</button>
+      </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section class="card" id="quiz-section" style="display:none;">
+      <div class="card-header">
+        <h2 class="card-title">Interactive Topic Quiz</h2>
+        <span class="tag" id="quiz-provider-badge">offline_rag</span>
+      </div>
+      <div id="quiz-container"></div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="submit-quiz-btn">✅ Submit & Evaluate Quiz</button>
+      </div>
+      <div class="status-banner" id="quiz-score-banner"></div>
+    </section>
+
+    <!-- Flashcards Section -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">Study Flashcards (Click any card to flip)</h2>
+        <span class="tag" id="cards-count-badge">0 cards</span>
+      </div>
+      <div class="flashcard-grid" id="flashcard-grid">
+        <p style="color:#64748b;">Click <strong>Generate Flip Flashcards</strong> above to create revision cards from your notes.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

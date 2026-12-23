@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AdaptLearn — Curriculum-Aware RAG Learning Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body id="library-page">
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="/" class="brand">
+        <div class="brand-icon">🎓</div>
+        <div class="brand-text">
+          <h1>AdaptLearn RAG</h1>
+          <p>Curriculum-Aware Personalized Learning Assistant</p>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="/" class="nav-link active">Library & AI Tutor</a>
+        <a href="/practice" class="nav-link">Quiz & Flashcards</a>
+        <a href="/dashboard" class="nav-link">Progress Dashboard</a>
+        <button class="llm-pill" id="open-llm-modal">⚙️ AI Mode: <span id="nav-llm-mode">Checking...</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid-sidebar">
+      <!-- Left Sidebar: Upload & Syllabus Tree -->
+      <div>
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">Upload Study Material</h2>
+          </div>
+          <form id="upload-form">
+            <div class="field">
+              <label for="up-subject">Subject Name</label>
+              <input type="text" id="up-subject" placeholder="e.g., Operating Systems" required />
+            </div>
+            <div class="field">
+              <label for="up-unit">Default Unit (if not in headings)</label>
+              <input type="text" id="up-unit" value="Unit 1: Core Concepts" />
+            </div>
+            <div class="field">
+              <label for="up-file">Study File (PDF, DOCX, TXT, MD)</label>
+              <input type="file" id="up-file" accept=".pdf,.docx,.txt,.md" required />
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;" id="upload-btn">
+              📤 Upload & Index into RAG
+            </button>
+            <div class="status-banner" id="upload-status"></div>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">Syllabus Organizer</h2>
+            <span class="tag" id="chunk-count-badge">0 chunks</span>
+          </div>
+          <div class="syllabus-tree" id="syllabus-tree">Loading syllabus...</div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">Indexed Documents</h2>
+          </div>
+          <div id="doc-list">Loading...</div>
+        </section>
+      </div>
+
+      <!-- Right Main Workspace: RAG Doubt Tutor + Smart Summarizer -->
+      <div>
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">RAG Doubt Clarification & Simplified Tutor</h2>
+            <div class="mode-pills" id="tutor-mode-pills">
+              <button type="button" class="mode-pill active" data-mode="simple">Simple</button>
+              <button type="button" class="mode-pill" data-mode="exam">Exam-Ready</button>
+              <button type="button" class="mode-pill" data-mode="deep">Deep Dive</button>
+            </div>
+          </div>
+
+          <div class="filter-bar">
+            <div>
+              <label style="font-size:0.78rem; color:#475569; font-weight:600;">Filter Subject</label>
+              <select id="ask-subject"><option value="">All Subjects</option></select>
+            </div>
+            <div>
+              <label style="font-size:0.78rem; color:#475569; font-weight:600;">Filter Unit</label>
+              <select id="ask-unit"><option value="">All Units</option></select>
+            </div>
+            <div>
+              <label style="font-size:0.78rem; color:#475569; font-weight:600;">Filter Topic</label>
+              <select id="ask-topic"><option value="">All Topics</option></select>
+            </div>
+          </div>
+
+          <form id="ask-form">
+            <div class="field">
+              <textarea id="ask-input" placeholder="Ask a doubt from your notes... e.g., What is the difference between BFS and DFS? Or explain BCNF vs 3NF." required></textarea>
+            </div>
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary" id="ask-btn">✨ Ask RAG Tutor</button>
+              <button type="button" class="btn btn-accent" id="summarize-btn">📝 Summarize Selected Scope</button>
+            </div>
+          </form>
+
+          <div id="ask-result-wrap" style="display:none;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:14px;">
+              <strong style="font-size:0.9rem; color:#3730a3;">AI Tutor Response</strong>
+              <span class="tag" id="ask-provider-badge">offline_rag</span>
+            </div>
+            <div class="answer-box" id="ask-answer"></div>
+            <div class="citation-grid" id="ask-citations"></div>
+          </div>
+
+          <div id="summary-result-wrap" style="display:none;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:18px;">
+              <strong style="font-size:0.9rem; color:#0d9488;">Curriculum Revision Summary</strong>
+              <span class="tag" id="summary-provider-badge">offline_rag</span>
+            </div>
+            <div class="answer-box" id="summary-text" style="border-left-color:#0d9488;"></div>
+            <div class="tag-row" id="summary-terms"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- LLM Settings Modal -->
+  <div class="modal-backdrop" id="llm-modal">
+    <div class="modal-card">
+      <div class="card-header">
+        <h3 class="card-title">AI Engine Settings (Gemini / Ollama / Offline)</h3>
+        <button class="btn btn-secondary btn-sm" id="close-llm-modal">✕</button>
+      </div>
+      <form id="llm-config-form">
+        <div class="field">
+          <label for="cfg-gemini-key">Google Gemini API Key (optional — leave blank for Ollama/Offline)</label>
+          <input type="password" id="cfg-gemini-key" placeholder="AIza..." />
+        </div>
+        <div class="field">
+          <label for="cfg-gemini-model">Gemini Model</label>
+          <select id="cfg-gemini-model">
+            <option value="gemini-2.5-flash">gemini-2.5-flash (Recommended)</option>
+            <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (Fast)</option>
+            <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cfg-ollama-model">Local Ollama Model (if running locally)</label>
+          <input type="text" id="cfg-ollama-model" value="llama3.2" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Save AI Settings</button>
+        <div class="status-banner" id="llm-cfg-status"></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

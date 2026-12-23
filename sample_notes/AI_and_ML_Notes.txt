@@ -1,0 +1,21 @@
+UNIT 1: Search Algorithms and Intelligent Agents
+
+Topic: Intelligent Agents and PEAS Framework
+An intelligent agent perceives its environment through sensors and acts upon that environment through actuators. A rational agent chooses actions that maximize its expected performance measure given its percept sequence and built-in knowledge. The PEAS framework specifies the task environment using four components: Performance measure, Environment, Actuators, and Sensors. For example, an autonomous taxi has safety and speed as performance measures, roads and traffic as the environment, steering and brakes as actuators, and cameras and LiDAR as sensors.
+
+Topic: Uninformed Search Strategies (BFS and DFS)
+Uninformed search algorithms have no domain-specific heuristic knowledge about goal distance. Breadth-First Search (BFS) expands the shallowest unexpanded node using a First-In-First-Out (FIFO) queue. BFS is complete and optimal when all step costs are identical, with time and space complexity O(b^d), where b is the branching factor and d is the solution depth. Depth-First Search (DFS) expands the deepest node first using a Last-In-First-Out (LIFO) stack. DFS uses linear memory O(bm), where m is maximum depth, but it is neither optimal nor complete in infinite-depth search spaces.
+
+Topic: Informed Search and A-Star Algorithm
+Informed search uses a heuristic function h(n) to estimate the cheapest cost from node n to a goal state. Best-First Search selects the node that appears most promising according to an evaluation function. The A-Star (A*) algorithm combines the exact path cost from the start node g(n) and the estimated remaining cost h(n) as f(n) = g(n) + h(n). A* is guaranteed to be both complete and optimal if the heuristic h(n) is admissible, meaning it never overestimates the true minimum cost to reach the goal.
+
+UNIT 2: Machine Learning and Retrieval-Augmented Generation
+
+Topic: Supervised vs Unsupervised Learning
+Supervised learning trains predictive models on labeled datasets containing input-output pairs to solve classification or regression tasks. Common supervised algorithms include Linear Regression, Logistic Regression, Support Vector Machines, Decision Trees, and Random Forests. Unsupervised learning works on unlabeled data to discover hidden patterns, clusters, or compressed representations using algorithms such as K-Means Clustering, Hierarchical Clustering, and Principal Component Analysis (PCA).
+
+Topic: Overfitting, Underfitting, and Bias-Variance Tradeoff
+Overfitting occurs when a model memorizes random noise in the training dataset rather than learning generalizable patterns, resulting in very low training error but high test error (high variance). Underfitting occurs when a model is too simple to capture the underlying structure of the data, causing high error on both training and test sets (high bias). Engineers reduce overfitting using L1 Lasso or L2 Ridge regularization, k-fold cross-validation, dropout in neural networks, early stopping, and collecting more training data.
+
+Topic: Retrieval-Augmented Generation (RAG)
+Retrieval-Augmented Generation (RAG) enhances Large Language Models by connecting them to an external knowledge base such as textbooks or lecture notes. During indexing, study documents are split into overlapping text chunks, converted into vector representations, and stored in a retriever index. At query time, the retriever fetches the top-k most relevant chunks and supplies them as grounded context to the LLM prompt. RAG dramatically reduces hallucinations, keeps answers aligned with the student's exact syllabus, and provides verifiable source citations without retraining the model.

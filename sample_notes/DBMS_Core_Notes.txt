@@ -1,0 +1,21 @@
+UNIT 1: Relational Model and Keys
+
+Topic: Candidate, Primary, and Foreign Keys
+In a relational database, a super key is any set of attributes that uniquely identifies each tuple in a relation. A candidate key is a minimal super key containing no redundant attributes. One candidate key is selected by the database designer as the primary key, which cannot accept NULL values and uniquely identifies every row. Remaining candidate keys are called alternate keys. A foreign key is an attribute in one table that references the primary key of another table to enforce referential integrity between related entities.
+
+Topic: SQL Commands (DROP, DELETE, and TRUNCATE)
+SQL separates data manipulation and schema operations across distinct commands. DELETE is a Data Manipulation Language (DML) command that removes specific rows matching a WHERE condition, logs each deletion so it can be rolled back inside a transaction, and preserves the table structure. TRUNCATE is a Data Definition Language (DDL) command that quickly removes all rows from a table without scanning row by row and resets identity counters, while keeping the table schema intact. DROP is a DDL command that permanently deletes both the table data and its entire schema definition from the database.
+
+Topic: Database Normalization (1NF, 2NF, 3NF, BCNF)
+Normalization systematically decomposes database tables to eliminate data redundancy and prevent insertion, update, and deletion anomalies. First Normal Form (1NF) requires atomic column values with no repeating groups. Second Normal Form (2NF) removes partial dependencies so every non-prime attribute depends on the full composite primary key. Third Normal Form (3NF) removes transitive dependencies between non-key attributes. Boyce-Codd Normal Form (BCNF) strengthens 3NF by requiring that for every non-trivial functional dependency X -> Y, X must be a super key.
+
+UNIT 2: Transactions, Indexing, and Concurrency
+
+Topic: ACID Properties of Transactions
+Database transactions guarantee reliability through four ACID properties. Atomicity ensures an all-or-nothing execution so partial updates are rolled back on failure. Consistency ensures every completed transaction transitions the database from one valid state to another while honoring all constraints. Isolation prevents concurrent transactions from interfering with each other's intermediate results. Durability guarantees that once a transaction is committed, its changes survive power loss or system crashes via write-ahead logging.
+
+Topic: B-Tree and B+ Tree Indexing
+Database indexes accelerate SELECT queries by avoiding full table scans. A B+ Tree is a balanced multi-way search tree widely used in relational databases like MySQL InnoDB and PostgreSQL. In a B+ Tree, internal nodes store only routing keys while all data pointers reside in the leaf nodes, and leaf nodes are linked sequentially in a doubly linked list. This structure provides O(log n) point lookups and fast sequential range queries.
+
+Topic: Concurrency Control and Deadlocks
+When multiple transactions access shared rows concurrently, problems such as dirty reads, non-repeatable reads, and phantom reads can occur. Two-Phase Locking (2PL) ensures serializability by dividing execution into a growing phase (acquiring locks) and a shrinking phase (releasing locks). A deadlock arises when two or more transactions wait cyclically for locks held by each other. Databases resolve deadlocks using wait-for graph detection and victim rollback, or prevention protocols such as Wait-Die and Wound-Wait.
